@@ -1,4 +1,4 @@
-% Comprehensive CV. Standalone source; repository status updated 2026-10-18.
+% Comprehensive CV. Standalone source; research status updated 2026-12-02.
 % Latest user confirmations override the supplied historical CVs.
 \documentclass[11pt,a4paper,sans]{moderncv}
 \moderncvstyle{casual}
@@ -30,23 +30,24 @@
 \cventry{2025 (Summer)}{Summer Visiting Student}{University of California, Berkeley Extension}{Berkeley, CA, USA}{}{Completed coursework in physics and neuroscience; developed cross-cultural academic communication and independent learning skills.}
 
 \section{Ongoing Research}
-\cventry{Ongoing}{Data-Free Generative Sampling of the Two-Dimensional XY Model}{Undergraduate Thesis, CUHK-Shenzhen}{}{}{Supervised by Prof. Kai Zhou. Provisional portfolio title, not a finalized thesis title.
+\cventry{Ongoing}{Data-Free Generative Sampling of the Two-Dimensional XY Model}{Undergraduate Thesis, CUHK-Shenzhen}{}{}{Supervised by Prof. Kai Zhou. Provisional portfolio title.
 \begin{itemize}
-\item Contributed to adapting Stochastic Path Sampling (SPS) to periodic XY angle variables. Training uses the XY energy and forward/backward path probabilities without pre-generated equilibrium configurations as training data. Generated paths are evaluated with path-space independence Metropolis--Hastings (MH) correction.
-\item Earlier exploration used supervised Flow Matching trained on Wolff-generated configurations. Wolff sampling is an independent validation reference for the current method.
-\item Completed a training-budget comparison across three seeds, 5,000/10,000/15,000 parameter updates, and 32/64/128 generation steps. Python/PyTorch GPU experiments run through Slurm.
-\item Evaluated energy, vortex counts, magnetization, spatial correlations, acceptance, effective sample size per sampling second, and consecutive rejection streaks.
-\item Estimated energy sampling efficiency increased in all nine seed/step settings from 5,000 to 10,000 updates; from 10,000 to 15,000, six improved and three declined. All nine settings at both later checkpoints passed predefined physical-statistics screening criteria; this supports, but does not prove, complete equilibration.
-\item High relative path weights can cause prolonged MH rejection streaks. Acceptance alone does not determine sampling efficiency. Analysis and report preparation are underway.
-\end{itemize}The limited $4\times4$ lattice study at one temperature near the expected Berezinskii--Kosterlitz--Thouless (BKT) transition does not establish thermodynamic critical behavior, a solution to critical slowing down, universal convergence, or an advantage over Wolff. SPS is an existing method.}
+\item Evaluated data-free Stochastic Path Sampling (SPS) for periodic XY spins with a shared three-temperature objective. Compared Free, which learns forward and backward drifts independently, with a Nelson-inspired backward drift derived from the forward drift and prescribed Boltzmann score.
+\item Reused one frozen Nelson checkpoint and path bank at 12 target temperatures, $T=0.87$--$8.7$, on $4\times4$ lattices, with separate target weights and Metropolis--Hastings (MH) chains. Retained-chain acceptance was 55.87--74.83\%; post-MH energy, vortex density, and radial susceptibility were consistent with matched Wolff estimates within finite comparisons. One training seed per model.
+\item Extended experiments to $16\times16$ lattices. At $T=0.92$, a matched Nelson follow-up raised acceptance from 4.50\% to 10.11\% when training transitions increased from 32 to 256; physical reliability remains unverified.
+\item Tested CNN depth, dilation, rotational symmetry, attention, low-temperature training, and stepwise-MH feedback. Analysed concentrated path weights and prolonged rejection sequences. The tested stepwise schedule recorded 51.19\% individual-move acceptance while worsening endpoint observables.
+\item Earlier work included supervised Flow Matching and a three-seed single-temperature training-budget study. Current Python/PyTorch experiments run on Slurm-managed GPUs with independent Wolff references. A revised final-report draft and presentation materials are prepared.
+\end{itemize}The project studies multi-temperature reuse and scaling toward the Berezinskii--Kosterlitz--Thouless (BKT) regime. Larger-lattice equilibration and any efficiency advantage over Wolff remain open research questions.}
 
-\cventry{Ongoing}{Interpretable Crystal Representations for AI-Assisted Materials Design}{HSSRLM --- AI for Science --- Working paper}{}{}{Co-first author; manuscript in preparation for planned submission to the Annual Meeting of the Association for Computational Linguistics (ACL). Not yet submitted. Framework: compact hierarchical descriptors form an interpretable interface between natural language and porous materials, including metal--organic frameworks (MOFs) and zeolites.
+\cventry{Ongoing}{CrysSpec: Bidirectional Crystal--Language Translation with Verifier-Guided Revision}{HSSRLM --- AI for Science --- Working manuscript}{}{}{Co-first author; complete working manuscript prepared for coauthor review. ACL remains the planned venue, with final submission arrangements awaiting team confirmation.
 \begin{itemize}
-\item Hierarchical Structure-Sequence Representation (HSSR) organizes composition, lattice parameters, symmetry, topology, building units, and selected pore-related properties into structured text. The repository implements T5 (Text-to-Text Transfer Transformer) infrastructure for bidirectional text/descriptor translation.
-\item Contributed to evidence-aware Crystallographic Information File (CIF)-to-descriptor preprocessing that separates known, inferred, and missing information, preserves provenance, and routes incomplete records for review.
-\item Contributed to multi-candidate screening with descriptor validation, node/linker/topology connectivity checks, explicit failure reporting, and descriptor-level duplicate tracking.
-\item Contributed to reproducible structure-equivalence audits on three publicly sourced MOF structures, examining equivalent representations and information lost by coarse descriptors. This is a limited study, not evidence of universal representation invariance.
-\end{itemize}Framework implementation and targeted reliability audits are complete; broader dataset validation and model evaluation remain in progress. HSSR omits complete atomic coordinates and a full bonding graph, so its outputs are descriptors rather than complete atomistic CIF structures. Verification establishes compatibility with implemented rules, not physical validity or synthesizability. CrysSpec (Crystal Specification) is a provisional working name. The framework also includes a 26-record metal-node registry that addresses ambiguous aliases and preserves source material for continued chemical validation.}
+\item HSSR (Hierarchical Structure-Sequence Representation) organizes composition, lattice, symmetry, topology, building units, and selected pore properties into structured text for crystal--language translation.
+\item Contributed to evidence-aware CIF preprocessing, preserving provenance and known/inferred/missing information, candidate validation, node/linker/topology checks, failure reporting, and descriptor-level duplicate tracking.
+\item Helped implement and evaluate bounded Generate--Verify--Refine--Verify integration with structured reports, explicit edit permissions, preserved candidates, and stopping reasons.
+\item Project model pilots use 17 template-based paired records from 15 material groups (13 train, 2 validation, 2 test). A 20-description development comparison evaluates fine-tuned T5-small and prompted Qwen3-8B, including training-derived prompts and material rephrasings.
+\item A ten-case injected-node-mismatch comparison produced two complete accepted descriptions with structured feedback and zero with generic correction. Both arms received the correct node and structured prompts were longer. Later offline node-line assembly accepted all ten saved replies in each arm, with no new model calls.
+\item Contributed to representation audits on three publicly sourced MOF structures. The project metal-node registry now has 30 records with constrained environments and retained source material for chemical validation.
+\end{itemize}These are small development and controlled revision studies. Independent-material evaluation remains ongoing. HSSR descriptors omit full atomic coordinates and a complete bonding graph; chemical validity and synthesizability require further validation.}
 
 \section{Additional Research Experience}
 \cventry{2026 (Spring)}{Remote Research Assistant}{INSAIT}{Bulgaria / Remote}{}{Under Dr. Jinjin Gu.

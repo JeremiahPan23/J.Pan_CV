@@ -72,15 +72,15 @@
                             <a class="project-image read-more-link" href="#xy-project" data-tab="research" data-project="xy-project" aria-label="Explore the XY model project"><canvas class="science-canvas" data-scene="spin" aria-hidden="true"></canvas><span class="image-index" aria-hidden="true">01 / XY</span></a>
                             <div class="project-copy"><p class="project-category">ONGOING · STATISTICAL PHYSICS</p>
                                 <h3>Data-Free Generative Sampling of the Two-Dimensional XY Model</h3>
-                                <p>Adapting Stochastic Path Sampling (SPS) to periodic XY angles, with reproducible evaluation of physical statistics and sampling efficiency.</p>
+                                <p>Developing multi-temperature Stochastic Path Sampling (SPS), comparing Free and Nelson backward dynamics, and evaluating scaling from 4×4 to 16×16 lattices.</p>
                                 <a class="text-link read-more-link" href="#xy-project" data-tab="research" data-project="xy-project">Explore project →</a>
                             </div>
                         </article>
                         <article class="featured-project">
                             <a class="project-image read-more-link" href="#hssrlm-project" data-tab="research" data-project="hssrlm-project" aria-label="Explore the HSSRLM project"><canvas class="science-canvas" data-scene="crystal" aria-hidden="true"></canvas><span class="image-index" aria-hidden="true">02 / HSSRLM</span></a>
                             <div class="project-copy"><p class="project-category">WORKING PAPER · HSSRLM</p>
-                                <h3>Interpretable Crystal Representations for AI-Assisted Materials Design</h3>
-                                <p>Exploring compact crystal descriptors, data provenance, rule-based verification, and reproducible evaluation for language-assisted materials research.</p>
+                                <h3>CrysSpec: Bidirectional Crystal–Language Translation with Verifier-Guided Revision</h3>
+                                <p>Combining HSSR crystal descriptors, bidirectional T5 translation, and a Generate–Verify–Refine workflow with structured feedback and bounded model revision.</p>
                                 <a class="text-link read-more-link" href="#hssrlm-project" data-tab="research" data-project="hssrlm-project">Explore project →</a>
                             </div>
                         </article>
@@ -250,13 +250,13 @@
                             <span class="pill">Ongoing</span>
                         </div>
                         <p class="muted">Undergraduate Thesis · The Chinese University of Hong Kong, Shenzhen · Supervised by Prof. ZHOU Kai</p>
-                        <p>Adapting Stochastic Path Sampling (SPS) to the XY model without pre-generated equilibrium training data, and evaluating physical statistics, sampling efficiency, and rejection behavior in a small-lattice study.</p>
+                        <p>Investigating data-free, shared-temperature Stochastic Path Sampling (SPS) for periodic XY spins, with temperature-specific path-prefix correction and larger-lattice scaling studies.</p>
                         <ul class="clean-list">
-                            <li><strong>Method adaptation:</strong> Contributed to energy-based SPS for periodic XY angles, evaluated with path-space independence Metropolis–Hastings (MH) correction.</li>
-                            <li><strong>Reproducible experiments:</strong> Completed a training-budget comparison across three seeds and three generation-step settings, using Wolff sampling as an independent validation reference.</li>
-                            <li><strong>Reliability analysis:</strong> Found consistent early efficiency gains and seed-dependent later changes; examined physical statistics and prolonged rejection streaks beyond acceptance rate alone.</li>
+                            <li><strong>Multi-temperature methods:</strong> Compared independently learned Free backward dynamics with a Nelson-inspired constraint, using a shared training objective and temperature-specific Metropolis–Hastings (MH) correction.</li>
+                            <li><strong>Frozen-model evaluation:</strong> Reused one Nelson checkpoint across 12 target temperatures on a 4×4 lattice, comparing post-MH energy, vortex density, and radial susceptibility with matched Wolff references.</li>
+                            <li><strong>Scaling diagnostics:</strong> Extended experiments to 16×16 lattices, examining training grids, network architectures, rotational symmetry, stepwise MH feedback, and long rejection sequences.</li>
                         </ul>
-                        <p class="project-status"><strong>Status:</strong> Training-budget experiment complete; analysis and report preparation underway.</p>
+                        <p class="project-status"><strong>Status:</strong> Multi-temperature and 16×16 follow-up experiments completed; revised final-report draft and presentation materials prepared.</p>
                         <div class="badge-row project-tags" aria-label="XY project topics and technologies">
                             <span class="badge">Statistical Physics</span>
                             <span class="badge">Generative Sampling</span>
@@ -268,12 +268,13 @@
                             <summary>Methods, findings &amp; scope</summary>
                             <div class="project-detail-body">
                                 <h4>Methods</h4>
-                                <p>Earlier exploration used supervised Flow Matching trained on Wolff-generated configurations. Current SPS training uses the XY energy and forward/backward path probabilities; Wolff configurations serve only as an independent validation reference. Python and PyTorch experiments run on GPUs through Slurm.</p>
+                                <p>Earlier exploration used supervised Flow Matching trained on Wolff configurations. Current SPS training uses the XY energy and path probabilities without equilibrium training samples. Free learns forward and backward drifts independently; Nelson derives the auxiliary backward drift from the forward drift and the prescribed Boltzmann score. Both share the same three-temperature training objective.</p>
+                                <p>A trained stochastic process supplies path prefixes for different target temperatures. Each prefix endpoint is evaluated with its own target-dependent weight and MH chain. Python/PyTorch experiments run on Slurm-managed GPUs, with same-size, same-temperature Wolff references.</p>
                                 <h4>Findings</h4>
-                                <p>The study compares three seeds, checkpoints at 5,000, 10,000, and 15,000 parameter updates, and 32, 64, and 128 generation steps. Evaluation covers energy, vortex counts, magnetization, spatial correlations, acceptance, effective sample size per sampling second, and consecutive rejection streaks.</p>
-                                <p>Estimated energy sampling efficiency increased in all nine seed/step settings from 5,000 to 10,000 updates. From 10,000 to 15,000, six improved and three declined. All nine settings at both later checkpoints passed predefined physical-statistics screening criteria, providing supporting evidence rather than proof of complete equilibration. High relative path weights can cause prolonged MH rejection streaks; acceptance rate alone does not determine efficiency.</p>
+                                <p>On 4×4 lattices, a frozen Nelson checkpoint was evaluated at 12 temperatures from T = 0.87 to 8.7. Retained-chain MH acceptance ranged from 55.87% to 74.83%. Post-MH energy, vortex density, and radial susceptibility were consistent with matched Wolff estimates within the finite comparisons. This Free/Nelson study uses one training seed per model.</p>
+                                <p>On 16×16 lattices at T = 0.92, a matched Nelson follow-up increased acceptance from 4.50% to 10.11% when training transitions increased from 32 to 256; physical reliability still requires validation. Architecture, rotation, and stepwise-MH experiments exposed persistent path-weight and endpoint-bias problems. The tested stepwise-MH schedule recorded 51.19% individual-move acceptance while worsening endpoint observables.</p>
                                 <h4>Scope</h4>
-                                <p>The motivation is to investigate critical slowing down near the Berezinskii–Kosterlitz–Thouless (BKT) transition. Current experiments cover a 4×4 lattice at one temperature near the expected transition; they do not establish thermodynamic critical behavior, a solution to critical slowing down, universal convergence, or an advantage over Wolff sampling. This is a method-adaptation study; SPS is an existing method.</p>
+                                <p>The project studies temperature reuse and sampling reliability toward the Berezinskii–Kosterlitz–Thouless (BKT) regime. Current evidence consists of finite 4×4 comparisons and 16×16 scaling diagnostics. Larger-lattice equilibration and any advantage over Wolff sampling remain open research questions.</p>
                                 <p class="project-note">The display title is provisional and is not a finalized thesis title.</p>
                             </div>
                         </details>
@@ -283,17 +284,17 @@
                 <div class="card research-card" id="hssrlm-project">
                     <div class="card-body">
                         <div class="card-header-row">
-                            <h3>Interpretable Crystal Representations for AI-Assisted Materials Design</h3>
+                            <h3>CrysSpec: Bidirectional Crystal–Language Translation with Verifier-Guided Revision</h3>
                             <span class="pill">Working paper</span>
                         </div>
-                        <p class="muted">HSSRLM · AI for Science · Co-first author</p>
-                        <p>Exploring compact crystal descriptors as an interpretable interface between natural language and porous materials, with an emphasis on data provenance, rule-based verification, and reproducible evaluation.</p>
+                        <p class="muted">CrysSpec / HSSRLM · AI for Science · Co-first author</p>
+                        <p>Developing a Generate–Verify–Refine workflow that connects natural language to interpretable HSSR descriptors for porous materials, with explicit edit permissions and re-verification.</p>
                         <ul class="clean-list">
                             <li><strong>Evidence-aware preprocessing:</strong> Contributed to Crystallographic Information File (CIF)-to-descriptor preprocessing that preserves provenance, separates known, inferred, and missing information, and routes incomplete records for review.</li>
-                            <li><strong>Candidate verification:</strong> Contributed to descriptor validation, node/linker/topology connectivity checks, explicit failure reporting, and descriptor-level duplicate tracking.</li>
+                            <li><strong>Verification and revision:</strong> Contributed to candidate checks, structured verification reports, and bounded model-assisted revision with edit constraints and explicit stopping reasons.</li>
                             <li><strong>Limited structure audits:</strong> Contributed to reproducible structure-equivalence audits on three publicly sourced metal–organic framework (MOF) structures, examining equivalent representations and information lost by coarse descriptors.</li>
                         </ul>
-                        <p class="project-status"><strong>Status:</strong> Manuscript in preparation for planned submission to ACL. Framework implementation and targeted reliability audits completed; broader dataset validation and model evaluation remain in progress.</p>
+                        <p class="project-status"><strong>Status:</strong> Working manuscript prepared for coauthor review. Real-model training, development comparisons, and controlled revision pilots completed; independent-material evaluation remains ongoing.</p>
                         <div class="badge-row project-tags" aria-label="HSSRLM project topics and technologies">
                             <span class="badge">AI for Science</span>
                             <span class="badge">Crystal Descriptors</span>
@@ -307,15 +308,17 @@
                             <div class="project-detail-body">
                                 <h4>Authorship &amp; submission plan</h4>
                                 <p>I am a co-first author on this working paper, as confirmed by the project team.</p>
-                                <p>The manuscript is in preparation for planned submission to the Annual Meeting of the Association for Computational Linguistics (ACL). It has not yet been submitted.</p>
+                                <p>The working manuscript integrates the training and revision pilots and has been prepared for coauthor review. ACL remains the planned submission venue, with final submission arrangements awaiting team confirmation.</p>
                                 <h4>Project framework</h4>
-                                <p>HSSR (Hierarchical Structure-Sequence Representation) organizes composition, lattice parameters, symmetry, topology, building units, and selected pore-related properties into structured text for metal–organic frameworks (MOFs) and zeolites. The repository implements a T5 (Text-to-Text Transfer Transformer) framework for bidirectional translation between natural language and descriptors; broader model evaluation remains in progress.</p>
+                                <p>HSSR (Hierarchical Structure-Sequence Representation) organizes composition, lattice parameters, symmetry, topology, building units, and selected pore-related properties into structured text. CrysSpec combines bidirectional text/descriptor translation with a Generate–Verify–Refine–Verify pipeline that records original and revised candidates, permitted edits, verification results, and stopping reasons.</p>
+                                <h4>Model pilots</h4>
+                                <p>A T5-small training pilot uses 17 template-based paired records from 15 material groups, split into 13 training, 2 validation, and 2 test records. A separate 20-description development comparison evaluates fine-tuned T5-small and prompted Qwen3-8B. The comparison includes training-derived prompts and material rephrasings, with different format guidance for the models; evaluation on independent materials remains ongoing.</p>
+                                <p>A paired experiment on ten injected node mismatches produced two fully accepted descriptions with structured verifier feedback and zero with generic correction. Both arms received the required correct node, and structured prompts were longer. Later offline assembly of saved node-line replies yielded ten accepted descriptions in each arm with no new model calls. These results characterize bounded revision and interface handling.</p>
                                 <h4>Reliability work</h4>
                                 <p>The framework includes evidence-aware Crystallographic Information File (CIF)-to-descriptor preprocessing that distinguishes known, inferred, and missing information, preserves provenance, and routes incomplete records for review. Candidate screening checks descriptor format and node/linker/topology connectivity, reports failures explicitly, and tracks duplicates at the descriptor level.</p>
-                                <p>Reproducible structure-equivalence audits examine equivalent representations and information lost by coarse descriptors in three publicly sourced MOF structures. An expanded 26-record metal-node registry addresses ambiguous aliases and preserves source material for continued chemical validation.</p>
+                                <p>Reproducible structure-equivalence audits examine equivalent representations and information lost by coarse descriptors in three publicly sourced MOF structures. The project’s metal-node registry now contains 30 records, with constrained framework environments and source material retained for chemical validation.</p>
                                 <h4>Scope</h4>
                                 <p>HSSR outputs are material descriptors, not complete atomistic structures in Crystallographic Information File (CIF) format: they lack complete atomic coordinates and a full bonding graph. Verification indicates compatibility with implemented rules, rather than proof of physical validity or synthesizability. The three-structure audit is a limited study and does not establish universal representation invariance.</p>
-                                <p class="project-note">CrysSpec (Crystal Specification) is a provisional working name.</p>
                             </div>
                         </details>
                     </div>
@@ -854,8 +857,8 @@
         </footer>
     </div>
 
-    <script src="translations.zh.js?v=20261114-concert-programme"></script>
-    <script src="script.js?v=20261114-concert-programme"></script>
+    <script src="translations.zh.js?v=20261202-research-update"></script>
+    <script src="script.js?v=20261202-research-update"></script>
     <script src="visuals.js?v=20261003-xy-hero"></script>
 </body>
 </html>

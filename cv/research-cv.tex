@@ -1,4 +1,4 @@
-% Research application CV. Standalone source; repository status updated 2026-10-18.
+% Research application CV. Standalone source; research status updated 2026-12-02.
 % Compile in the Codex LaTeX editor or Overleaf. Two pages by design.
 \documentclass[11pt,a4paper,sans]{moderncv}
 \moderncvstyle{casual}
@@ -28,16 +28,16 @@
 \section{Current Research}
 \cventry{Ongoing}{Data-Free Generative Sampling of the Two-Dimensional XY Model}{Undergraduate Thesis, CUHK-Shenzhen}{}{}{Supervised by Prof. Kai Zhou. Provisional portfolio title.
 \begin{itemize}
-\item Contributed to adapting Stochastic Path Sampling (SPS) to periodic XY angles using energy and forward/backward path probabilities without equilibrium training data; evaluated paths with path-space independence Metropolis--Hastings (MH) correction.
-\item Completed reproducible Python/PyTorch training-budget experiments across three seeds and three generation-step settings on Slurm-managed GPUs; used Wolff sampling as an independent validation reference.
-\item Evaluated physical statistics, effective sample size per sampling second, and rejection streaks; found consistent early gains and seed-dependent later changes. Scope: $4\times4$, one temperature; no established thermodynamic critical behavior or advantage over Wolff.
+\item Evaluated data-free, shared-temperature Stochastic Path Sampling (SPS), comparing independently learned Free backward dynamics with a Nelson-inspired constraint and temperature-specific Metropolis--Hastings (MH) correction.
+\item Reused a frozen Nelson checkpoint at 12 target temperatures on $4\times4$ lattices; compared post-MH energy, vortex density, and radial susceptibility with matched Wolff references in finite, single-seed evaluations.
+\item Conducted $16\times16$ training-grid, architecture, rotation, and stepwise-MH studies to diagnose concentrated path weights and long rejection sequences. Larger-lattice equilibration remains unresolved.
 \end{itemize}}
-\cventry{Ongoing}{Interpretable Crystal Representations for AI-Assisted Materials Design}{HSSRLM --- AI for Science --- Working paper}{}{}{Hierarchical crystal descriptors with T5 (Text-to-Text Transfer Transformer) bidirectional text/descriptor infrastructure; broader data validation and model evaluation ongoing.
+\cventry{Ongoing}{CrysSpec: Bidirectional Crystal--Language Translation with Verifier-Guided Revision}{HSSRLM --- AI for Science --- Working manuscript}{}{}{Co-first author; manuscript prepared for coauthor review, with ACL as the planned submission venue.
 \begin{itemize}
-\item Contributed to evidence-aware CIF (Crystallographic Information File)-to-descriptor preprocessing preserving provenance and known/inferred/missing information.
-\item Contributed to candidate validation, node/linker/topology connectivity checks, explicit failure reporting, and descriptor-level duplicate tracking.
-\item Contributed to limited structure-equivalence audits on three publicly sourced metal--organic frameworks, examining information lost by coarse descriptors.
-\end{itemize}Descriptors omit full atomistic structures; rule checks do not prove physical validity. Co-first author; manuscript in preparation for planned submission to the Annual Meeting of the Association for Computational Linguistics (ACL). Not yet submitted.}
+\item Contributed to provenance-preserving CIF (Crystallographic Information File) preprocessing, candidate verification, and representation audits on three publicly sourced metal--organic frameworks.
+\item Helped implement and evaluate bounded Generate--Verify--Refine integration with structured feedback, explicit edit permissions, and re-verification.
+\item Project pilots cover 17 paired records, a 20-description T5-small/Qwen3-8B development comparison, and controlled node-mismatch revision experiments.
+\end{itemize}Outputs are HSSR material descriptors; independent-material evaluation and broader chemical validation remain ongoing.}
 
 \newpage
 \section{Additional Research Experience}
