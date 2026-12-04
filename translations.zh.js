@@ -3,6 +3,7 @@
  */
 window.PORTFOLIO_ZH = {
     copy: {
+        "View project on GitHub ↗": "查看 GitHub 项目仓库 ↗",
         "Developing multi-temperature Stochastic Path Sampling (SPS), comparing Free and Nelson backward dynamics, and evaluating scaling from 4×4 to 16×16 lattices.": "开展多温度随机路径采样（SPS）研究，比较 Free 与 Nelson 后向动力学，并评估从 4×4 到 16×16 格点的扩展表现。",
         "CrysSpec: Bidirectional Crystal–Language Translation with Verifier-Guided Revision": "CrysSpec：结合验证器引导修订的晶体与自然语言双向转换",
         "Combining HSSR crystal descriptors, bidirectional T5 translation, and a Generate–Verify–Refine workflow with structured feedback and bounded model revision.": "结合 HSSR 晶体描述符、T5 双向转换，以及带有结构化反馈和受限模型修订的生成—验证—修订流程。",
