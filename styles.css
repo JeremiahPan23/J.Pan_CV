@@ -103,6 +103,8 @@ main { min-height:65vh; }
 .conference-gallery img { width:100%; height:auto; }
 .conference-gallery figcaption { grid-column:1/-1; }
 .conference-gallery .gallery-caption { font-size:11px; color:var(--color-muted); }
+.photo-contest-gallery { grid-template-columns:minmax(0,9fr) minmax(0,16fr) minmax(0,9fr); }
+.photo-contest-gallery img { display:block; }
 .choir-section { scroll-margin-top:130px; }
 .choir-identity { display:grid; grid-template-columns:180px minmax(0,1fr); gap:24px; align-items:center; }
 .choir-emblem { display:block; width:180px; height:auto; background:#000; }
