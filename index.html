@@ -70,9 +70,9 @@
                     <div class="project-grid">
                         <article class="featured-project">
                             <a class="project-image read-more-link" href="#xy-project" data-tab="research" data-project="xy-project" aria-label="Explore the XY model project"><canvas class="science-canvas" data-scene="spin" aria-hidden="true"></canvas><span class="image-index" aria-hidden="true">01 / XY</span></a>
-                            <div class="project-copy"><p class="project-category">ONGOING · STATISTICAL PHYSICS</p>
+                            <div class="project-copy"><p class="project-category">COMPLETED · STATISTICAL PHYSICS</p>
                                 <h3>Data-Free Generative Sampling of the Two-Dimensional XY Model</h3>
-                                <p>Developing multi-temperature Stochastic Path Sampling (SPS), comparing Free and Nelson backward dynamics, and evaluating scaling from 4×4 to 16×16 lattices.</p>
+                                <p>Compared Free and Nelson variants of multi-temperature Stochastic Path Sampling (SPS) and evaluated scaling from 4×4 to 16×16 lattices.</p>
                                 <a class="text-link read-more-link" href="#xy-project" data-tab="research" data-project="xy-project">Explore project →</a>
                             </div>
                         </article>
@@ -243,23 +243,27 @@
             <!-- ══════════════════════════════════ RESEARCH EXPERIENCE ══════════════════════════════════ -->
             <section class="tab-panel" id="research" role="tabpanel" aria-labelledby="tab-research" hidden>
 
-                <h2 class="section-title">Ongoing Research Projects</h2>
+                <h2 class="section-title">Research Projects</h2>
 
                 <div class="card research-card" id="xy-project">
                     <div class="card-body">
                         <div class="card-header-row">
                             <h3>Data-Free Generative Sampling of the Two-Dimensional XY Model</h3>
-                            <span class="pill">Ongoing</span>
+                            <span class="pill">Completed</span>
                         </div>
-                        <p class="muted">Undergraduate Thesis · The Chinese University of Hong Kong, Shenzhen · Supervised by Prof. ZHOU Kai</p>
-                        <p>Investigating data-free, shared-temperature Stochastic Path Sampling (SPS) for periodic XY spins, with temperature-specific path-prefix correction and larger-lattice scaling studies.</p>
+                        <p class="muted">PHY4270 Senior Project · The Chinese University of Hong Kong, Shenzhen · Supervised by Prof. ZHOU Kai</p>
+                        <p>This project evaluated data-free Stochastic Path Sampling (SPS) for periodic XY spins using a shared temperature objective, temperature-specific path-prefix correction, and larger-lattice scaling tests.</p>
                         <ul class="clean-list">
                             <li><strong>Multi-temperature methods:</strong> Compared independently learned Free backward dynamics with a Nelson-inspired constraint, using a shared training objective and temperature-specific Metropolis–Hastings (MH) correction.</li>
                             <li><strong>Frozen-model evaluation:</strong> Reused one Nelson checkpoint across 12 target temperatures on a 4×4 lattice, comparing post-MH energy, vortex density, and radial susceptibility with matched Wolff references.</li>
                             <li><strong>Scaling diagnostics:</strong> Extended experiments to 16×16 lattices, examining training grids, network architectures, rotational symmetry, stepwise MH feedback, and long rejection sequences.</li>
                         </ul>
-                        <p class="project-status"><strong>Status:</strong> Multi-temperature and 16×16 follow-up experiments completed. Final report and presentation materials prepared.</p>
-                        <a class="text-link" href="https://github.com/JeremiahPan23/Generative-XY-Model" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                        <p class="project-status"><strong>Status:</strong> Project completed in December 2026. The defense was delivered and the final materials were submitted.</p>
+                        <div class="badge-row">
+                            <a class="text-link" href="https://github.com/JeremiahPan23/Generative-XY-Model" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+                            <a class="text-link" href="https://github.com/JeremiahPan23/Generative-XY-Model/blob/main/publication/final-report/PHY4270_Final_Report.pdf" target="_blank" rel="noopener noreferrer">Final Report (PDF) ↗</a>
+                            <a class="text-link" href="https://github.com/JeremiahPan23/Generative-XY-Model/blob/main/publication/presentation/PHY4270_Senior_Project_Presentation.pdf" target="_blank" rel="noopener noreferrer">Defense Slides (PDF) ↗</a>
+                        </div>
                         <div class="badge-row project-tags" aria-label="XY project topics and technologies">
                             <span class="badge">Statistical Physics</span>
                             <span class="badge">Generative Sampling</span>
@@ -271,13 +275,13 @@
                             <summary>Methods, findings &amp; scope</summary>
                             <div class="project-detail-body">
                                 <h4>Methods</h4>
-                                <p>Earlier exploration used supervised Flow Matching trained on Wolff configurations. Current SPS training uses the XY energy and path probabilities without equilibrium training samples. Free learns forward and backward drifts independently; Nelson derives the auxiliary backward drift from the forward drift and the prescribed Boltzmann score. Both share the same three-temperature training objective.</p>
+                                <p>Earlier exploration used supervised Flow Matching trained on Wolff configurations. The SPS models were trained using the XY energy and path probabilities without equilibrium training samples. Free learns forward and backward drifts independently; Nelson derives the auxiliary backward drift from the forward drift and the prescribed Boltzmann score. Both share the same three-temperature training objective.</p>
                                 <p>A trained stochastic process supplies path prefixes for different target temperatures. Each prefix endpoint is evaluated with its own target-dependent weight and MH chain. Python/PyTorch experiments run on Slurm-managed GPUs, with same-size, same-temperature Wolff references.</p>
                                 <h4>Findings</h4>
                                 <p>On 4×4 lattices, a frozen Nelson checkpoint was evaluated at 12 temperatures from T = 0.87 to 8.7. Retained-chain MH acceptance ranged from 55.87% to 74.83%. Post-MH energy, vortex density, and radial susceptibility were consistent with matched Wolff estimates within the finite comparisons. This Free/Nelson study uses one training seed per model.</p>
                                 <p>On 16×16 lattices at T = 0.92, a matched Nelson follow-up increased acceptance from 4.50% to 10.11% when training transitions increased from 32 to 256; physical reliability still requires validation. Architecture, rotation, and stepwise-MH experiments exposed persistent path-weight and endpoint-bias problems. The tested stepwise-MH schedule recorded 51.19% individual-move acceptance while worsening endpoint observables.</p>
                                 <h4>Scope</h4>
-                                <p>The project studies temperature reuse and sampling reliability toward the Berezinskii–Kosterlitz–Thouless (BKT) regime. Current evidence consists of finite 4×4 comparisons and 16×16 scaling diagnostics. Larger-lattice equilibration and any advantage over Wolff sampling remain open research questions.</p>
+                                <p>The project studied temperature reuse and sampling reliability near the Berezinskii–Kosterlitz–Thouless (BKT) regime. The evidence covers finite 4×4 comparisons and 16×16 scaling diagnostics. Larger-lattice equilibration and any efficiency advantage over Wolff sampling remain unestablished.</p>
                             </div>
                         </details>
                     </div>
@@ -888,7 +892,7 @@
         </footer>
     </div>
 
-    <script src="translations.zh.js?v=20261208-oal-photo-award"></script>
+    <script src="translations.zh.js?v=20261211-phy4270-complete"></script>
     <script src="script.js?v=20261202-research-update"></script>
     <script src="visuals.js?v=20261003-xy-hero"></script>
 </body>
