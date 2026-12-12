@@ -46,7 +46,7 @@
                 const y = h * (.48 + wave * .17) + v * h * (.1 + .23 * Math.sin(u * Math.PI));
                 points.push([x + shiftX, y + shiftY]);
             }
-            line(ctx, points, `rgba(84,100,88,${.07 + .13 * (1 - Math.abs(v) * 2)})`, .6);
+            line(ctx, points, `rgba(95,66,125,${.07 + .13 * (1 - Math.abs(v) * 2)})`, .6);
         }
     }
 
@@ -73,15 +73,15 @@
                 const norm = Math.hypot(dx, dy) || 1;
                 const ux = dx / norm, uy = dy / norm;
                 const start = [p[0] - dx, p[1] - dy];
-                line(ctx, [start, end], hero ? 'rgba(67,111,103,.70)' : 'rgba(46,86,79,.74)', hero ? .8 : 1);
+                line(ctx, [start, end], hero ? 'rgba(99,55,148,.70)' : 'rgba(88,44,135,.74)', hero ? .8 : 1);
                 const head = hero ? 2.8 : 3;
-                line(ctx, [[end[0] - ux * head - uy * head * .5, end[1] - uy * head + ux * head * .5], end, [end[0] - ux * head + uy * head * .5, end[1] - uy * head - ux * head * .5]], 'rgba(50,89,79,.6)', .7);
+                line(ctx, [[end[0] - ux * head - uy * head * .5, end[1] - uy * head + ux * head * .5], end, [end[0] - ux * head + uy * head * .5, end[1] - uy * head - ux * head * .5]], 'rgba(122,79,30,.6)', .7);
                 cells.push(p);
             }
             grid.push(cells);
         }
-        grid.forEach(row => line(ctx, row, 'rgba(64,92,81,.06)', .5));
-        for (let col = 0; col < n; col++) line(ctx, grid.map(row => row[col]), 'rgba(64,92,81,.06)', .5);
+        grid.forEach(row => line(ctx, row, 'rgba(96,68,118,.06)', .5));
+        for (let col = 0; col < n; col++) line(ctx, grid.map(row => row[col]), 'rgba(96,68,118,.06)', .5);
     }
 
     function crystal(ctx, w, h, time, hero) {
@@ -95,21 +95,21 @@
         nodes.forEach((node, a) => {
             for (let b = a + 1; b < nodes.length; b++) {
                 const distance = node.reduce((sum, value, axis) => sum + Math.abs(value - nodes[b][axis]), 0);
-                if (distance === 1) line(ctx, [points[a], points[b]], 'rgba(70,93,82,.24)', .8);
+                if (distance === 1) line(ctx, [points[a], points[b]], 'rgba(82,48,121,.24)', .8);
             }
         });
-        [0, 2, 6, 8, 18, 20, 24, 26].forEach(index => line(ctx, [points[13], points[index]], 'rgba(72,107,99,.09)', .55));
+        [0, 2, 6, 8, 18, 20, 24, 26].forEach(index => line(ctx, [points[13], points[index]], 'rgba(168,120,38,.09)', .55));
         const drawOrder = rotated.map((node, index) => ({ index, depth: node[2] })).sort((a, b) => b.depth - a.depth);
         drawOrder.forEach(({ index }) => {
             const p = points[index];
             const size = (index === 13 ? 5 : 2.6) * p[2];
             const gradient = ctx.createRadialGradient(p[0] - size * .3, p[1] - size * .4, 0, p[0], p[1], size);
             gradient.addColorStop(0, '#fbfcfa');
-            gradient.addColorStop(.3, index === 13 ? '#a5c3b8' : '#aab5a9');
-            gradient.addColorStop(1, index === 13 ? '#486d64' : '#697b6a');
+            gradient.addColorStop(.3, index === 13 ? '#ffe3a0' : '#c9b7e6');
+            gradient.addColorStop(1, index === 13 ? '#af7926' : '#623a92');
             ctx.beginPath(); ctx.arc(p[0], p[1], size, 0, Math.PI * 2); ctx.fillStyle = gradient; ctx.fill();
         });
-        ctx.beginPath(); ctx.ellipse(cx, cy + scale * 2.05, scale * 1.25, scale * .13, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(56,79,64,.025)'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx, cy + scale * 2.05, scale * 1.25, scale * .13, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(66,42,96,.025)'; ctx.fill();
     }
 
     // Dedicated hero artwork; the two research-card renderers stay unchanged.
@@ -134,9 +134,9 @@
         const coreZ = .18 * Math.cos(time * .27);
         const core = camera([coreX, 0, coreZ]);
         const glow = ctx.createRadialGradient(core.x, core.y, 0, core.x, core.y, Math.min(w, h) * .61);
-        glow.addColorStop(0, 'rgba(72,188,207,.18)');
-        glow.addColorStop(.55, 'rgba(144,194,219,.09)');
-        glow.addColorStop(1, 'rgba(144,194,219,0)');
+        glow.addColorStop(0, 'rgba(161,120,216,.18)');
+        glow.addColorStop(.55, 'rgba(193,168,227,.09)');
+        glow.addColorStop(1, 'rgba(193,168,227,0)');
         ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
 
         const grid = [];
@@ -153,7 +153,7 @@
         }
         grid.forEach((row, r) => row.forEach((cell, c) => {
             const stroke = other => line(ctx, [[cell.p.x, cell.p.y], [other.p.x, other.p.y]],
-                `rgba(67,117,158,${.21 * Math.min(cell.fade, other.fade)})`, .75 * cell.p.size);
+                `rgba(95,65,143,${.21 * Math.min(cell.fade, other.fade)})`, .75 * cell.p.size);
             if (c < 22) stroke(row[c + 1]);
             if (r < 22) stroke(grid[r + 1][c]);
         }));
@@ -168,7 +168,7 @@
                 const p = camera([coreX + Math.cos(theta) * radius, -.015, coreZ + Math.sin(theta) * radius]);
                 points.push([p.x, p.y]);
             }
-            line(ctx, points, `rgba(35,159,186,${.06 * Math.sin(phase * Math.PI)})`, 1.1);
+            line(ctx, points, `rgba(207,150,38,${.06 * Math.sin(phase * Math.PI)})`, 1.1);
         }
 
         grid.flat().sort((a, b) => b.p.depth - a.p.depth).forEach(({ x, z, p, fade }) => {
@@ -187,11 +187,11 @@
             const head = Math.min(length * .4, 6.2 * p.size);
             const focus = .76 + .24 * smooth(-1, 1, p.size - 1);
             const alpha = fade * focus * (.82 + .12 * wave);
-            const color = `rgba(26,${Math.round(128 + wave * 14)},${Math.round(173 + wave * 11)},${alpha})`;
+            const color = `rgba(99,${Math.round(47 + wave * 14)},${Math.round(156 + wave * 11)},${alpha})`;
 
             ctx.beginPath(); ctx.arc(p.x, p.y, 1.8 * p.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(64,128,163,${fade * .32})`; ctx.fill();
-            ctx.shadowColor = `rgba(53,182,210,${fade * .28})`; ctx.shadowBlur = 3 * p.size;
+            ctx.fillStyle = `rgba(187,132,35,${fade * .32})`; ctx.fill();
+            ctx.shadowColor = `rgba(151,92,199,${fade * .28})`; ctx.shadowBlur = 3 * p.size;
             line(ctx, [[a.x, a.y], [b.x - ux * head * .5, b.y - uy * head * .5]], color, 2.05 * p.size);
             ctx.beginPath(); ctx.moveTo(b.x, b.y);
             ctx.lineTo(b.x - ux * head - uy * head * .5, b.y - uy * head + ux * head * .5);

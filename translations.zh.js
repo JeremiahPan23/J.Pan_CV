@@ -155,7 +155,7 @@ window.PORTFOLIO_ZH = {
         'Visiting Student': '访学学生',
         'University of Auckland · Physics, CS & AI': '奥克兰大学 · 物理、计算机科学与人工智能',
         'Summer Visiting': '暑期访学',
-        'UC Berkeley Extension · Physics & Neuroscience': '加州大学伯克利分校 Extension · 物理与神经科学',
+        'UC Berkeley · Physics & Neuroscience': '加州大学伯克利分校 · 物理与神经科学',
         '2026 (Spring)': '2026 年春季',
         '2025 (Summer)': '2025 年夏季',
         '2025 (Fall)': '2025 年秋季',
@@ -171,7 +171,7 @@ window.PORTFOLIO_ZH = {
         'Chongqing Nankai Secondary School · Chongqing, China': '重庆南开中学 · 中国重庆',
         'Exchange / Visiting Program': '交流与访学',
         'Summer Visiting Student': '暑期访学学生',
-        'University of California, Berkeley Extension · Berkeley, CA, USA': '加州大学伯克利分校 Extension · 美国加州伯克利',
+        'University of California, Berkeley Extension · Berkeley, CA, USA': '加州大学伯克利分校 · 美国加州伯克利',
         'Completed coursework in physics and neuroscience; enhanced cross-cultural academic communication and independent learning skills.': '完成物理与神经科学课程，提升跨文化学术交流和自主学习能力。',
         'University of Auckland · Auckland, New Zealand': '奥克兰大学 · 新西兰奥克兰',
         'Explore Machine Learning Coursework · COMPSCI 361 →': '查看机器学习课程项目 · COMPSCI 361 →',
@@ -261,7 +261,7 @@ window.PORTFOLIO_ZH = {
         'Research Assistant': '研究助理',
         'Supported research documentation through field photography and video editing; assisted professors in data organization.': '通过实地摄影和视频编辑协助研究记录，并帮助教师整理数据。',
         'IT Skills': '技术技能',
-        'Programming & Scientific Computing: Python (PyTorch, NumPy, SciPy, Matplotlib), CUDA, Git, and LaTeX — applied in research and coursework (CSC1001: A grade; CSC1006: ML concepts; PHY2650: team project with full marks + bonus for excellence).': '<strong>编程与科学计算：</strong>Python（PyTorch、NumPy、SciPy、Matplotlib）、CUDA、Git 与 LaTeX，应用于研究与课程实践（CSC1001：A；CSC1006：机器学习概念；PHY2650：团队项目满分并获优秀加分）。',
+        'Programming & Scientific Computing: Python (PyTorch, NumPy, SciPy, Matplotlib), CUDA, Slurm, Git, and LaTeX. In my PHY4270 senior project, I used Slurm to schedule GPU jobs for training and evaluating a PyTorch sampler for the 2D XY model. Other coursework includes CSC1001 (A), CSC1006 (machine learning concepts), and PHY2650 (full marks plus an excellence bonus for our team project).': '<strong>编程与科学计算：</strong>Python（PyTorch、NumPy、SciPy、Matplotlib）、CUDA、Slurm、Git 与 LaTeX。在 PHY4270 毕业设计中，我用 PyTorch 实现二维 XY 模型的采样器，通过 Slurm 调度 GPU 训练与评估任务。其他课程实践包括 CSC1001（A）、CSC1006（机器学习概念）和 PHY2650（团队项目满分并获优秀加分）。',
         'Machine Learning & Generative AI: Diffusion models, Flow Matching, and Diffusion Transformers (DiT) for AI-for-Science applications.': '<strong>机器学习与生成式 AI：</strong>面向 AI for Science（科学人工智能）的扩散模型、流匹配（Flow Matching）与扩散 Transformer（Diffusion Transformers，DiT）。',
         'Microsoft Office: Proficient in Word, Excel, PowerPoint, Teams, and Planner for academic and collaborative tasks.': '<strong>Microsoft Office：</strong>熟练使用 Word、Excel、PowerPoint、Teams 与 Planner 完成学术及协作任务。',
         'Social Media: Experienced in content creation and engagement on Instagram, WeChat Official Accounts, and TikTok.': '<strong>社交媒体：</strong>具有 Instagram、微信公众号和 TikTok 的内容创作与互动经验。',
@@ -340,7 +340,7 @@ window.PORTFOLIO_ZH = {
         'View presentation photo 3 at full size (opens in a new tab)': '查看第 3 张报告照片原图（在新标签页打开）',
         'View presentation photo 4 at full size (opens in a new tab)': '查看第 4 张报告照片原图（在新标签页打开）',
         'Chongqing Nankai Secondary School Logo': '重庆南开中学校徽',
-        'UC Berkeley Extension Logo': '加州大学伯克利分校 Extension 标志',
+        'UC Berkeley Logo': '加州大学伯克利分校 标志',
         'University of Auckland Logo': '奥克兰大学标志',
         "Prof. QIAN Qi's Lab": 'QIAN Qi 教授实验室',
         'Shaw College Logo': '逸夫书院标志'
@@ -372,7 +372,7 @@ Object.assign(window.PORTFOLIO_ZH.copy, {
     "A pianist lingers on a note before the next phrase. Should an AI accompanist wait, or lead into the next beat?": "钢琴演奏者在下一个乐句前稍作停留。此时，人工智能伴奏应该等待，还是带出下一拍？",
     "Performances & research interests →": "演出与研究兴趣 →",
     "About me": "关于我",
-    "I switched from business economics to physics in 2024. At CUHK-Shenzhen, I work on generative sampling and crystal representations. I’ve also studied at UC Berkeley Extension and the University of Auckland.": "我于 2024 年从商业经济学转入物理学。在香港中文大学（深圳），我研究生成采样与晶体表示，也曾在加州大学伯克利分校 Extension 和奥克兰大学访学。",
+    "I switched from business economics to physics in 2024. At CUHK-Shenzhen, I work on generative sampling and crystal representations. I’ve also studied at UC Berkeley and the University of Auckland.": "我于 2024 年从商业经济学转入物理学。在香港中文大学（深圳），我研究生成采样与晶体表示，也曾在加州大学伯克利分校 和奥克兰大学访学。",
     "Education ↗": "教育经历 ↗",
     "4 years": "4 年",
     "3 consecutive years": "连续 3 年",
@@ -424,7 +424,7 @@ Object.assign(window.PORTFOLIO_ZH.copy, {
     "Performance record ↗": "演出记录 ↗",
     "Concert playlist ↗": "演出视频合集 ↗",
     "12 December 2025 · School of Music, CUHK-Shenzhen": "2025 年 12 月 12 日 · 香港中文大学（深圳）音乐学院",
-    "Winter Carols": "冬日颂歌",
+    "Winter Carols": "听冬",
     "View poster ↗": "查看海报 ↗",
     "Classical piano": "古典钢琴",
     "Grade 8": "八级",
@@ -459,8 +459,31 @@ Object.assign(window.PORTFOLIO_ZH.copy, {
     "Personal interests": "个人兴趣",
     "The Chinese University of Hong Kong, Shenzhen": "香港中文大学（深圳）",
     "University of Auckland": "奥克兰大学",
-    "UC Berkeley Extension": "加州大学伯克利分校 Extension",
+    "UC Berkeley": "加州大学伯克利分校",
     "Music": "音乐",
     "Honours & Skills": "荣誉与技能"
 });
-Object.assign(window.PORTFOLIO_ZH.attributes, {"Choir at the inaugural concert":"音乐厅启幕音乐会合唱现场","CUHK-SZ choir in concert":"香港中文大学（深圳）合唱团演出","Winter Carols poster":"冬日颂歌海报","Auckland concert poster":"奥克兰音乐会海报"});
+Object.assign(window.PORTFOLIO_ZH.attributes, {"Choir at the inaugural concert":"音乐厅启幕音乐会合唱现场","CUHK-SZ choir in concert":"香港中文大学（深圳）合唱团演出","Winter Carols poster":"听冬海报","Auckland concert poster":"奥克兰音乐会海报"});
+
+window.PORTFOLIO_ZH.attributes["Choirs and orchestra on stage at the CUHK-Shenzhen Concert Hall"] = "香港中文大学（深圳）音乐厅舞台上的合唱团与交响乐团";
+Object.assign(window.PORTFOLIO_ZH.copy, {
+    "Jeremiah Pan": "潘佳鑫 <span>Jiaxin Pan</span>",
+    "I’m Jeremiah, a physics undergraduate at The Chinese University of Hong Kong, Shenzhen.": "我是潘佳鑫，英文名 Jeremiah，在香港中文大学（深圳）读物理。",
+    "I study how generative models sample spin configurations in magnetic systems and how to describe crystal structures in words.": "我研究如何用生成模型对磁性系统的自旋构型进行采样，也研究如何用自然语言描述晶体结构。",
+    "I play the piano, sing tenor and take photographs. Lately, I’ve been thinking about how an AI accompanist could follow a pianist’s changes of tempo.": "我弹钢琴，在合唱团唱男高音，也喜欢拍照。最近我在想，钢琴演奏者渐渐放慢速度时，AI 伴奏怎样才能跟得上？",
+    "Research CV (PDF)": "研究版简历（PDF）",
+    "Senior project · Completed in December 2026": "毕业研究项目 · 2026 年 12 月结项",
+    "I tested a single sampler at 12 temperatures on a 4 × 4 XY lattice and studied its limitations on a 16 × 16 lattice.": "我在 4 × 4 的 XY 模型晶格上测试了同一采样器在 12 个温度下的表现，并考察了它在 16 × 16 晶格上的局限。",
+    "Working paper · Co-first author": "工作论文 · 共同第一作者",
+    "We translate crystal descriptors into natural language and back, then check which structural details changed.": "我们把晶体描述符转写成自然语言，再译回描述符，逐项核对哪些结构信息发生了变化。",
+    "XY-SPS": "XY-SPS",
+    "Singing Beethoven in Shenzhen": "在深圳唱贝多芬",
+    "From September to November, we rehearsed the finale of Beethoven’s Ninth in German. Of everything I’ve sung with the choir, this was the most demanding, both technically and dramatically.": "从九月到十一月，我们一直在用德语排练贝多芬《第九交响曲》的终乐章。在我随团唱过的作品中，这一首最难，也最有张力。",
+    "Concerts in Shenzhen and Auckland": "深圳与奥克兰的演出记录",
+    "My scholarship covers all four years of undergraduate tuition. I’ve been on the Dean’s List for three consecutive years.": "我的奖学金覆盖本科四年的全部学费。我已连续三年入选院长荣誉名单。",
+    "Research interests in music": "与音乐有关的研究兴趣",
+    "Timing a piano accompaniment": "钢琴伴奏的进入时机",
+    "Piano and choir": "钢琴与合唱",
+    "I sang tenor in Shenzhen and Auckland. In November 2026, I joined the CUHK-Shenzhen Chorus on stage for the opening of our new concert hall.": "我在深圳和奥克兰的合唱团都唱男高音。2026 年 11 月，我随香港中文大学（深圳）合唱团登台，参加了学校新音乐厅的启幕音乐会。",
+    "The fast passages and octave leaps in “Ode to Joy” put our tenor section to the test. We worked through them together, and I helped fellow tenors find their pitches. By opening night, we could sing those passages with confidence.": "《欢乐颂》里，男高音声部最难唱的是快速乐段和八度跳进。我们一遍遍合练，我也帮声部里的伙伴找准音高。到了启幕音乐会那晚，我们终于能把这些难句唱得从容了。"
+});

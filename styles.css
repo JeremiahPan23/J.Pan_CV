@@ -1,5 +1,5 @@
 /* Light editorial research portfolio; one layout for both languages. */
-:root { --color-bg:#fafaf9; --color-surface:#fff; --color-primary:#161817; --color-text:#343835; --color-muted:#626963; --color-accent:#376b65; --color-border:#dedfd9; --font-sans:'Inter','PingFang SC','Microsoft YaHei',system-ui,sans-serif; }
+:root { --color-bg:#fcfbff; --color-surface:#fff; --color-primary:#29183f; --color-text:#36303e; --color-muted:#655770; --color-accent:#562d82; --color-border:#ded7e8; --font-sans:'Inter','PingFang SC','Microsoft YaHei',system-ui,sans-serif; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scrollbar-gutter:stable; }
 body { margin:0; color:var(--color-text); background:var(--color-bg); font-family:var(--font-sans); font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased; }
@@ -23,7 +23,7 @@ img { display:block; max-width:100%; height:auto; }
 .tab-btn::after { content:''; position:absolute; bottom:2px; left:0; right:0; height:1px; background:var(--color-primary); transform:scaleX(0); transition:transform .2s; }
 .tab-btn.active::after { transform:scaleX(1); }
 .language-switch { display:flex; gap:9px; align-items:center; font-size:12px; flex-shrink:0; border:1px solid var(--color-border); border-radius:30px; padding:4px 12px; }
-.language-switch>span { color:#a6aaa5; }
+.language-switch>span { color:#ded7e8; }
 .language-switch button { border:0; background:none; padding:4px 0; color:var(--color-muted); cursor:pointer; font-size:12px; }
 .language-switch button[aria-pressed='true'] { color:var(--color-primary); font-weight:600; }
 main { min-height:65vh; }
@@ -41,8 +41,8 @@ main { min-height:65vh; }
 .hero-tagline { margin-top:4px; color:var(--color-muted); font-size:14px; }
 .hero-actions { display:flex; align-items:center; gap:26px; margin-top:28px; }
 .button-primary { display:inline-flex; justify-content:center; align-items:center; gap:25px; background:var(--color-primary); color:#fff; font-size:13px; padding:12px 24px; border-radius:30px; transition:background .2s,transform .2s; }
-.button-primary:hover { background:#343e37; color:#fff; transform:translateY(-2px); }
-.text-link { font-size:12px; color:var(--color-accent); display:inline-block; border-bottom:1px solid #b9ccc6; padding-bottom:3px; }
+.button-primary:hover { background:#36303e; color:#fff; transform:translateY(-2px); }
+.text-link { font-size:12px; color:var(--color-accent); display:inline-block; border-bottom:1px solid #ded7e8; padding-bottom:3px; }
 .text-link:hover { border-bottom-color:var(--color-accent); }
 .hero-visual { height:570px; width:calc(100% + 64px); margin-left:-16px; position:relative; min-width:0; }
 .science-canvas { display:block; width:100%; height:100%; }
@@ -61,7 +61,7 @@ main { min-height:65vh; }
 .certification-logo { width:90px; flex-shrink:0; height:auto; }
 .project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:38px; }
 .featured-project { display:grid; grid-template-columns:.8fr 1fr; gap:22px; min-width:0; }
-.project-image { display:block; position:relative; min-height:220px; background:#f0f1ed; overflow:hidden; }
+.project-image { display:block; position:relative; min-height:220px; background:#f2eef9; overflow:hidden; }
 .project-image:hover { color:inherit; }
 .project-image .science-canvas { position:absolute; inset:0; }
 .image-index { position:absolute; left:12px; bottom:9px; color:var(--color-muted); font-size:8px; letter-spacing:1.4px; pointer-events:none; }
@@ -75,7 +75,7 @@ main { min-height:65vh; }
 .bio-text { font-size:16px; line-height:1.9; }
 .bio-text+.bio-text { margin-top:18px; }
 .contact-chips { display:flex; flex-wrap:wrap; gap:20px; margin-top:25px; }
-.chip { font-size:12px; color:var(--color-accent); border-bottom:1px solid #c8d2ca; overflow-wrap:anywhere; }
+.chip { font-size:12px; color:var(--color-accent); border-bottom:1px solid #ded7e8; overflow-wrap:anywhere; }
 .email-address { border-bottom:0; }
 .cv-downloads { display:flex; flex-wrap:wrap; gap:12px 24px; margin-top:18px; }
 .card { display:flex; gap:28px; padding:30px 0; border-bottom:1px solid var(--color-border); margin-bottom:18px; }
@@ -99,7 +99,7 @@ main { min-height:65vh; }
 .credential-wordmark--dark { width:420px; max-width:100%; background:var(--color-primary); padding:12px; border-radius:3px; }
 .credential-wordmark--dark img { width:100%; }
 .conference-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px; }
-.conference-gallery>a { display:block; background:#eef0ed; }
+.conference-gallery>a { display:block; background:#f2eef9; }
 .conference-gallery img { width:100%; height:auto; }
 .conference-gallery figcaption { grid-column:1/-1; }
 .conference-gallery .gallery-caption { font-size:11px; color:var(--color-muted); }
@@ -111,7 +111,7 @@ main { min-height:65vh; }
 .choir-intro { max-width:680px; margin-bottom:24px; color:var(--color-muted); }
 .choir-card { padding:24px; margin-bottom:16px; }
 .choir-card--poster { display:grid; grid-template-columns:132px minmax(0,1fr); gap:24px; align-items:start; }
-.choir-poster { display:block; background:#eef0ed; }
+.choir-poster { display:block; background:#f2eef9; }
 .choir-poster img { display:block; width:100%; height:auto; }
 .pill { font-size:9px; padding:4px 10px; border:1px solid var(--color-border); border-radius:20px; white-space:nowrap; color:var(--color-muted); font-weight:400; }
 .badge-row { display:flex; flex-wrap:wrap; gap:8px; }
@@ -127,7 +127,7 @@ main { min-height:65vh; }
 .clean-list li::before { content:''; position:absolute; left:0; top:11px; height:3px; width:3px; border-radius:50%; background:var(--color-accent); }
 strong { color:var(--color-primary); font-weight:500; }
 .cert-link { margin-top:15px; font-size:12px; color:var(--color-accent); }
-.cert-link a { border-bottom:1px solid #c8d2ca; }
+.cert-link a { border-bottom:1px solid #ded7e8; }
 .edu-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
 .edu-chip { border-top:1px solid var(--color-border); padding-top:20px; }
 .edu-years { color:var(--color-muted); font-size:10px; }
@@ -184,72 +184,64 @@ html[lang='zh-Hans'] .hero-name { letter-spacing:1px; }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
 
 /* Research and music portfolio */
-.folio a { color:#29645c;text-decoration:none;font-weight:500 }
+.folio a { color:#562d82;text-decoration:none;font-weight:500 }
 .folio a:hover { text-decoration:underline }
 .folio h1, .folio h2, .folio h3, .folio p { margin:0 }
 .folio h1, .folio h2, .folio h3 { font-weight:500;line-height:1.1;letter-spacing:-.045em }
 .folio h1 { font-size:clamp(35px,4.4vw,66px);margin:22px 0 }
 .folio h2 { font-size:clamp(30px,3vw,44px);margin-bottom:24px }
 .folio h3 { font-size:26px;margin:12px 0 }
-.folio p { color:#475652;max-width:65ch;margin:14px 0 }
-.folio small, .folio .tag, .folio button { font:600 11px/1.55 'Segoe UI',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#38665d }
+.folio p { color:#36303e;max-width:65ch;margin:14px 0 }
+.folio small, .folio .tag, .folio button { font:400 14px/1.55 'Segoe UI',sans-serif;letter-spacing:normal;text-transform:none;color:#655770 }
 .folio button { border:0;background:transparent;cursor:pointer }
-.folio section { padding:56px 0;border-bottom:1px solid #d8ddd7 }
+.folio section { padding:40px 0;border-bottom:1px solid #ded7e8 }
 .folio .two, .folio .three, .folio .lead-grid, .folio .feature, .folio .line { display:grid;gap:34px;grid-template-columns:1fr 1fr;align-items:center }
 .folio .lead-grid { grid-template-columns:1.2fr 1fr;gap:8px }
 .folio .hero-visual { min-width:0 }
-.folio .lead-grid canvas { height:clamp(330px,34vw,510px) }
+.folio .lead-grid canvas { height:clamp(290px,29vw,410px) }
 .folio canvas { width:100%;display:block;height:220px }
 .folio .actions { display:flex;align-items:center;flex-wrap:wrap;gap:14px 21px;font-size:14px;margin-top:24px }
-.folio .primary { display:inline-block;background:#20594f;color:white;padding:12px 19px;border-radius:6px }
-.folio .lead-grid .primary { background:#192b28 }
+.folio .primary { display:inline-block;background:#562d82;color:white;padding:12px 19px;border-radius:6px }
+.folio .lead-grid .primary { background:#29183f }
 .folio .serif, .folio em { font-family:Georgia,serif;font-weight:400 }
 .folio em, .folio .warm small { color:#916023 }
-.folio .warm { background:#f3ede2;padding:36px }
+
 .folio .three { grid-template-columns:repeat(3,1fr);align-items:start }
 .folio .two article { align-self:start }
-.folio .panel { background:#eaf0ed;margin-bottom:20px }
-.folio .panel:nth-child(2) { background:#eeede6 }
+.folio .panel { background:#f2eef9;margin-bottom:20px }
+.folio .panel:nth-child(2) { background:#fbf5e8 }
 .folio img { display:block;width:100%;object-fit:cover }
 .folio .feature { grid-template-columns:1.35fr 1fr;gap:5% }
 .folio .feature canvas { height:300px }
 .folio .line { grid-template-columns:110px 1fr auto;padding:24px 0;border-top:1px solid #dedcd4 }
-.folio .line img { height:118px;object-fit:contain;background:#ebe8de }
+.folio .line img { height:118px;object-fit:contain;background:#fbf5e8 }
 .folio .line p { margin:6px 0 }
-.folio .stats { margin:28px 0 14px;padding:22px 0;border-block:1px solid #cddad4 }
-.folio .stats strong { font:400 36px Georgia;color:#246359;display:block }
-.folio .stats div { font-size:14px;color:#50655e }
-.folio .note { font-size:13px;color:#616d69 }
-.folio .musicHero { background:linear-gradient(90deg,#160f09e6,#20140f77 50%,transparent),url(images/previews/concert-hall-inaugural-ensemble-1200.webp) center 51%/cover;padding:clamp(32px,6vw,90px);color:white;min-height:460px;display:flex;flex-direction:column;justify-content:center;margin-top:26px }
-.folio .musicHero h1 { font:400 clamp(47px,6vw,90px)/.99 Georgia;letter-spacing:-.055em }
-.folio .musicHero small, .folio .musicHero em { color:#f5dba7 }
-.folio .musicHero p { color:#fff;max-width:420px }
-.folio .sound svg { display:block;width:100%;height:88px;margin-bottom:24px }
+.folio .stats { margin:28px 0 14px;padding:22px 0;border-block:1px solid #ded7e8 }
+.folio .stats strong { font:400 36px Georgia;color:#562d82;display:block }
+.folio .stats div { font-size:14px;color:#655770 }
+.folio .note { font-size:13px;color:#655770 }
 .folio .sound h3 { font:26px Georgia }
 .folio .sound article { border-top:1px solid #ccbda9;padding-top:16px }
 .folio .profile { width:120px;border-radius:4px }
-.folio summary { cursor:pointer;color:#29645c }
+.folio summary { cursor:pointer;color:#562d82 }
 @media(max-width:860px){
 .folio .lead-grid, .folio .feature, .folio .two, .folio .three { grid-template-columns:1fr;gap:24px }
 .folio .lead-grid canvas { height:290px }
-.folio .warm { padding:22px }
+
 .folio section { padding:34px 0 }
 .folio .line { grid-template-columns:70px 1fr;gap:14px }
 .folio .line>a { grid-column:2 }
-.folio .musicHero { min-height:390px;background-position:60% center }
-.folio .musicHero h1 { font-size:44px }
 .folio .stats { grid-template-columns:1fr 1fr }
 .folio .stats strong { font-size:28px }
 .folio .actions { gap:14px }
 .folio .feature canvas { height:200px }
-.folio .sound svg { margin-bottom:5px }
 .folio h3 { font-size:23px }
 }
 
 /* Shared navigation and long-form CV sections */
-body {background:#fafaf7;color:#172a28}
+body {background:#fcfbff;color:#29183f}
 .container {max-width:1328px}
-.tab-btn.active::after {background:#a47d43;height:2px}
+.tab-btn.active::after {background:#b88b35;height:2px}
 .site-header {gap:22px}
 .card p,.clean-list li {font-size:15px;line-height:1.75;max-width:84ch}
 .card .muted,.cert-link a,.pill {font-size:13px}
@@ -257,13 +249,13 @@ body {background:#fafaf7;color:#172a28}
 .section-title {font-size:32px}
 #work .card-logo,#education .card-logo,#skills .card-logo,#research .card-logo {order:2}
 .card-body {min-width:0;flex:1}
-.year-link {display:inline-block;margin:12px 20px 0 0;color:#29645c}
+.year-link {display:inline-block;margin:12px 20px 0 0;color:#562d82}
 #education .card-logo img {width:56px;max-height:56px;object-fit:contain}
 #overview,#research,#music {padding-top:0}
 .folio {font:16px/1.6 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
 .folio .row,.end {display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .folio .hero-visual {height:auto;width:100%;margin:0}
-.folio a {color:#29645c;font-weight:500}
+.folio a {color:#562d82;font-weight:500}
 .folio a:hover,.year-link a:hover {text-decoration:underline}
 .folio .primary {color:white}
 .folio .caption {text-align:center;padding:6px}
@@ -276,15 +268,12 @@ body {background:#fafaf7;color:#172a28}
 .folio :is(.feature,.two,.three,.lead-grid)>* {min-width:0}
 .folio .stats strong {font-size:clamp(24px,2.4vw,34px)}
 .folio .motion-toggle2 {padding:6px 0}
-.folio .musicHero p {text-wrap:balance}
 .folio .profile {height:auto}
 .folio .project-details p {font-size:15px;max-width:85ch}
 .folio .project-details {margin-top:20px}
 .folio h1,.folio h2,.folio h3 {text-wrap:balance}
-.end {padding:36px 0;margin-top:28px;border-top:1px solid #dedfd9;font-size:14px}
+.end {padding:36px 0;margin-top:28px;border-top:1px solid #ded7e8;font-size:14px}
 .end .actions {margin:0}
-#music .folio a {color:#784f1d}
-body:has(#music:not([hidden])) {background:#fcf9f3}
 html:lang(zh) .folio :is(h1,h2,h3) {letter-spacing:0;line-height:1.28}
 html:lang(zh) .folio p {line-height:1.85}
 :is(.tab-panel,.folio [id],.card[id]) {scroll-margin-top:125px}
@@ -306,9 +295,7 @@ html:lang(zh) .folio p {line-height:1.85}
 .folio .stats {grid-template-columns:1fr}
 .folio .stats div {display:flex;align-items:center;gap:16px;justify-content:space-between;text-align:right}
 .folio .stats strong {text-align:left;flex-shrink:0;font-size:22px}
-.folio .warm {padding:24px 17px}
-.folio .musicHero {padding:22px;background-image:linear-gradient(90deg,#160f09dd,#20140f77),url(images/previews/concert-hall-inaugural-ensemble-1200.webp)}
-.folio .musicHero h1 {font-size:clamp(34px,10vw,48px)}
+
 .folio .line {grid-template-columns:64px minmax(0,1fr)}
 .folio .line>a:first-child {grid-column:1}
 .folio #about .row {display:block}
@@ -322,6 +309,38 @@ html:lang(zh) .folio p {line-height:1.85}
 
 .folio .profile#profile-photo {width:120px;height:auto}
 .folio .actions a {min-height:32px;display:inline-flex;align-items:center}
-.folio .musicHero p {line-height:1.6}
 .folio .line a {font-size:15px}
 .folio .project-details .conference-gallery img {height:100%;object-fit:cover}
+
+/* Personal introduction and publication list */
+.folio :is(h1,h2,h3), .section-title, .card-header-row h3 {
+    font-family: Georgia, "Songti SC", SimSun, serif;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1.22;
+}
+.folio h1 { font-size: clamp(34px, 3.6vw, 52px); margin: 0 }
+.folio h2, .section-title { font-size: clamp(26px, 2.4vw, 34px) }
+.folio .lead-grid h1 { font-size: clamp(36px, 4.5vw, 64px); margin-bottom: 24px }
+.lead-grid h1 span { font-size: .55em; color: #655770; white-space: nowrap }
+.folio p { color: #36303e; line-height: 1.7; text-wrap: pretty }
+.folio a:not(.primary):not(:has(img)) { text-decoration: underline; text-decoration-color: #b88b35; text-underline-offset: .24em }
+.folio a:hover { text-decoration-color: currentColor }
+.folio .papers article { display: grid; grid-template-columns: 18% 1fr 19%; gap: 18px; align-items: center; padding: 12px 0 }
+.papers article + article { border-top: 1px solid #ded7e8 }
+.folio .papers article > a { justify-self: start }
+.folio .papers canvas { grid-column: 3; grid-row: 1; height: 125px; min-width: 0 }
+.folio .papers h3 { margin: 0; font-size: 23px }
+.folio .papers p { margin: 4px 0; max-width: 78ch }
+.folio .papers h2 { margin-bottom: 12px }
+.folio .recital img { height: auto }
+@media (max-width: 700px) {
+    .folio .papers article { grid-template-columns: 1fr 32%; gap: 6px }
+    .folio .papers canvas { grid-column: 2; height: 85px }
+    .folio .papers article div { grid-column: 1 / -1 }
+    .folio .lead-grid canvas { height: 230px }
+}
+
+.folio :is(h1,h2), .section-title, .site-brand, .tab-btn.active { color: #44216c }
+.lead-grid h1 span { color: #866222 }
+.folio .papers article + article { border-color: #decba4 }
