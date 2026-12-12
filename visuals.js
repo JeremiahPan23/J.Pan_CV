@@ -6,7 +6,7 @@
     const canvases = Array.from(document.querySelectorAll('.science-canvas'));
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-    const button = document.querySelector('.motion-toggle');
+    const buttons = document.querySelectorAll('.motion-toggle, .motion-toggle2');
     let userPaused = false;
     let animationId = 0;
     let lastTick = 0;
@@ -244,10 +244,12 @@
     function refreshControls() {
         const paused = isPaused();
         const chinese = document.documentElement.lang === 'zh-Hans';
-        button.textContent = paused ? (chinese ? '继续动画' : 'Resume motion') : (chinese ? '暂停动画' : 'Pause motion');
-        button.setAttribute('aria-pressed', String(paused));
-        button.disabled = reduceMotion.matches;
-        button.title = reduceMotion.matches ? (chinese ? '已遵循系统的减少动态效果设置' : 'Your reduced-motion preference is active') : '';
+        buttons.forEach(button => {
+            button.textContent = paused ? (chinese ? '继续动画' : 'Resume motion') : (chinese ? '暂停动画' : 'Pause motion');
+            button.setAttribute('aria-pressed', String(paused));
+            button.disabled = reduceMotion.matches;
+            button.title = reduceMotion.matches ? (chinese ? '已遵循系统的减少动态效果设置' : 'Your reduced-motion preference is active') : '';
+        });
         scenes.forEach(render);
     }
     const observer = new IntersectionObserver(entries => {
@@ -270,7 +272,7 @@
         pointer.targetY = Math.max(-1, Math.min(1, (event.clientY - box.top) / box.height * 2 - 1));
     });
     document.querySelector('.hero-visual').addEventListener('pointerleave', () => { pointer.targetX = 0; pointer.targetY = 0; });
-    button.addEventListener('click', () => { userPaused = !userPaused; refreshControls(); schedule(); });
+    buttons.forEach(button => button.addEventListener('click', () => { userPaused = !userPaused; refreshControls(); schedule(); }));
     reduceMotion.addEventListener('change', () => { pointer.x = pointer.y = pointer.targetX = pointer.targetY = 0; refreshControls(); schedule(); });
     document.addEventListener('visibilitychange', schedule);
     document.addEventListener('portfolio:language', refreshControls);

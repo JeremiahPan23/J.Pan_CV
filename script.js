@@ -11,7 +11,7 @@
         return canonical(decoder.value);
     };
     const translations = new Map(Object.entries(zh.copy).map(([key, value]) => [canonical(key), value]));
-    const nodes = Array.from(document.querySelectorAll('h1,h2,h3,h4,p,li,summary,.badge,.pill,.edu-years,.tab-label,.visual-label,.text-link,.button-primary,.skip-link,.cert-link a')).map(element => ({ element, english: element.innerHTML, key: keyFor(element) }));
+    const nodes = Array.from(document.querySelectorAll('[data-copy],h1,h2,h3,h4,p,li,summary,.badge,.pill,.edu-years,.tab-label,.visual-label,.text-link,.button-primary,.skip-link,.cert-link a')).map(element => ({ element, english: element.innerHTML, key: keyFor(element) }));
     const attributes = Array.from(document.querySelectorAll('[aria-label],[alt]')).flatMap(element => ['aria-label', 'alt'].filter(name => element.hasAttribute(name)).map(name => ({ element, name, english: element.getAttribute(name) })));
     const localizedLinks = Array.from(document.querySelectorAll('a[data-href-zh]'), element => ({
         element,
@@ -24,7 +24,7 @@
     const metadata = Array.from(document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"],meta[name="twitter:title"],meta[name="twitter:description"]')).map(element => ({ element, english: element.content, title: /title/.test(element.getAttribute('name') || element.getAttribute('property')) }));
     let language = 'en';
     let activeTab = 'overview';
-    const unchanged = new Set(['Python', 'PyTorch', 'Slurm', 'Hugging Face Transformers']);
+    const unchanged = new Set(['CrysSpec', 'Python', 'PyTorch', 'Slurm', 'Hugging Face Transformers']);
     const missing = nodes.filter(node => /[a-z]/i.test(node.key) && !translations.has(node.key) && !unchanged.has(node.key));
     document.documentElement.dataset.translationMissing = String(missing.length);
     if (missing.length) console.warn('Chinese copy missing:', JSON.stringify(missing.map(node => node.key)));
@@ -84,9 +84,14 @@
         if (hash === 'main') showTab(activeTab, { scroll, updateHash: false, focus: true });
         else if (['xy-project', 'hssrlm-project', 'urc2026', 'open-works', 'submitted-manuscript'].includes(hash)) showTab('research', { project: hash, scroll, updateHash: false });
         else if (hash === 'about') showTab('overview', { project: 'about', scroll, updateHash: false });
-        else if (hash === 'choir') showTab('work', { project: 'choir', scroll, updateHash: false });
+        else if (hash === 'oal-photo-award') showTab('skills', { project: hash, scroll, updateHash: false });
+        else if (['choir','beethoven-ninth'].includes(hash)) showTab('music', { project: 'choir', scroll, updateHash: false });
         else showTab(panels.some(panel => panel.id === hash) ? hash : 'overview', { scroll, updateHash: false });
     }
+    document.getElementById('back-top').addEventListener('click', event => {
+        event.preventDefault();
+        showTab(activeTab, { focus: true });
+    });
     tabs.forEach(button => button.addEventListener('click', () => showTab(button.dataset.tab)));
     document.querySelectorAll('.read-more-link').forEach(link => link.addEventListener('click', event => {
         event.preventDefault();

@@ -183,8 +183,145 @@ html[lang='zh-Hans'] .hero-name { letter-spacing:1px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
 
-#xy-project .project-status + .badge-row { align-items:center; gap:12px 18px; }
-#xy-project .badge-row .text-link { white-space:nowrap; }
-#xy-project .badge-row .text-link:first-child { background:var(--color-accent); color:#fff; padding:8px 13px; border:0; border-radius:6px; font-weight:600; }
-#xy-project .badge-row .text-link:first-child:hover { background:#28514c; }
-#xy-project .badge-row .text-link:last-child { color:var(--color-muted); }
+/* Research and music portfolio */
+.folio a { color:#29645c;text-decoration:none;font-weight:500 }
+.folio a:hover { text-decoration:underline }
+.folio h1, .folio h2, .folio h3, .folio p { margin:0 }
+.folio h1, .folio h2, .folio h3 { font-weight:500;line-height:1.1;letter-spacing:-.045em }
+.folio h1 { font-size:clamp(35px,4.4vw,66px);margin:22px 0 }
+.folio h2 { font-size:clamp(30px,3vw,44px);margin-bottom:24px }
+.folio h3 { font-size:26px;margin:12px 0 }
+.folio p { color:#475652;max-width:65ch;margin:14px 0 }
+.folio small, .folio .tag, .folio button { font:600 11px/1.55 'Segoe UI',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#38665d }
+.folio button { border:0;background:transparent;cursor:pointer }
+.folio section { padding:56px 0;border-bottom:1px solid #d8ddd7 }
+.folio .two, .folio .three, .folio .lead-grid, .folio .feature, .folio .line { display:grid;gap:34px;grid-template-columns:1fr 1fr;align-items:center }
+.folio .lead-grid { grid-template-columns:1.2fr 1fr;gap:8px }
+.folio .hero-visual { min-width:0 }
+.folio .lead-grid canvas { height:clamp(330px,34vw,510px) }
+.folio canvas { width:100%;display:block;height:220px }
+.folio .actions { display:flex;align-items:center;flex-wrap:wrap;gap:14px 21px;font-size:14px;margin-top:24px }
+.folio .primary { display:inline-block;background:#20594f;color:white;padding:12px 19px;border-radius:6px }
+.folio .lead-grid .primary { background:#192b28 }
+.folio .serif, .folio em { font-family:Georgia,serif;font-weight:400 }
+.folio em, .folio .warm small { color:#916023 }
+.folio .warm { background:#f3ede2;padding:36px }
+.folio .three { grid-template-columns:repeat(3,1fr);align-items:start }
+.folio .two article { align-self:start }
+.folio .panel { background:#eaf0ed;margin-bottom:20px }
+.folio .panel:nth-child(2) { background:#eeede6 }
+.folio img { display:block;width:100%;object-fit:cover }
+.folio .feature { grid-template-columns:1.35fr 1fr;gap:5% }
+.folio .feature canvas { height:300px }
+.folio .line { grid-template-columns:110px 1fr auto;padding:24px 0;border-top:1px solid #dedcd4 }
+.folio .line img { height:118px;object-fit:contain;background:#ebe8de }
+.folio .line p { margin:6px 0 }
+.folio .stats { margin:28px 0 14px;padding:22px 0;border-block:1px solid #cddad4 }
+.folio .stats strong { font:400 36px Georgia;color:#246359;display:block }
+.folio .stats div { font-size:14px;color:#50655e }
+.folio .note { font-size:13px;color:#616d69 }
+.folio .musicHero { background:linear-gradient(90deg,#160f09e6,#20140f77 50%,transparent),url(images/previews/concert-hall-inaugural-ensemble-1200.webp) center 51%/cover;padding:clamp(32px,6vw,90px);color:white;min-height:460px;display:flex;flex-direction:column;justify-content:center;margin-top:26px }
+.folio .musicHero h1 { font:400 clamp(47px,6vw,90px)/.99 Georgia;letter-spacing:-.055em }
+.folio .musicHero small, .folio .musicHero em { color:#f5dba7 }
+.folio .musicHero p { color:#fff;max-width:420px }
+.folio .sound svg { display:block;width:100%;height:88px;margin-bottom:24px }
+.folio .sound h3 { font:26px Georgia }
+.folio .sound article { border-top:1px solid #ccbda9;padding-top:16px }
+.folio .profile { width:120px;border-radius:4px }
+.folio summary { cursor:pointer;color:#29645c }
+@media(max-width:860px){
+.folio .lead-grid, .folio .feature, .folio .two, .folio .three { grid-template-columns:1fr;gap:24px }
+.folio .lead-grid canvas { height:290px }
+.folio .warm { padding:22px }
+.folio section { padding:34px 0 }
+.folio .line { grid-template-columns:70px 1fr;gap:14px }
+.folio .line>a { grid-column:2 }
+.folio .musicHero { min-height:390px;background-position:60% center }
+.folio .musicHero h1 { font-size:44px }
+.folio .stats { grid-template-columns:1fr 1fr }
+.folio .stats strong { font-size:28px }
+.folio .actions { gap:14px }
+.folio .feature canvas { height:200px }
+.folio .sound svg { margin-bottom:5px }
+.folio h3 { font-size:23px }
+}
+
+/* Shared navigation and long-form CV sections */
+body {background:#fafaf7;color:#172a28}
+.container {max-width:1328px}
+.tab-btn.active::after {background:#a47d43;height:2px}
+.site-header {gap:22px}
+.card p,.clean-list li {font-size:15px;line-height:1.75;max-width:84ch}
+.card .muted,.cert-link a,.pill {font-size:13px}
+.card-header-row h3 {font-size:21px}
+.section-title {font-size:32px}
+#work .card-logo,#education .card-logo,#skills .card-logo,#research .card-logo {order:2}
+.card-body {min-width:0;flex:1}
+.year-link {display:inline-block;margin:12px 20px 0 0;color:#29645c}
+#education .card-logo img {width:56px;max-height:56px;object-fit:contain}
+#overview,#research,#music {padding-top:0}
+.folio {font:16px/1.6 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}
+.folio .row,.end {display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.folio .hero-visual {height:auto;width:100%;margin:0}
+.folio a {color:#29645c;font-weight:500}
+.folio a:hover,.year-link a:hover {text-decoration:underline}
+.folio .primary {color:white}
+.folio .caption {text-align:center;padding:6px}
+.folio .project-details img {height:100%}
+.folio #about {margin-bottom:42px}
+.folio .line>a:first-child {grid-column:1}
+.folio .line>a:first-child img {width:100%}
+.folio .line>a:first-child:hover {opacity:.85}
+.folio .feature,.folio .two,.folio .three {min-width:0}
+.folio :is(.feature,.two,.three,.lead-grid)>* {min-width:0}
+.folio .stats strong {font-size:clamp(24px,2.4vw,34px)}
+.folio .motion-toggle2 {padding:6px 0}
+.folio .musicHero p {text-wrap:balance}
+.folio .profile {height:auto}
+.folio .project-details p {font-size:15px;max-width:85ch}
+.folio .project-details {margin-top:20px}
+.folio h1,.folio h2,.folio h3 {text-wrap:balance}
+.end {padding:36px 0;margin-top:28px;border-top:1px solid #dedfd9;font-size:14px}
+.end .actions {margin:0}
+#music .folio a {color:#784f1d}
+body:has(#music:not([hidden])) {background:#fcf9f3}
+html:lang(zh) .folio :is(h1,h2,h3) {letter-spacing:0;line-height:1.28}
+html:lang(zh) .folio p {line-height:1.85}
+:is(.tab-panel,.folio [id],.card[id]) {scroll-margin-top:125px}
+@media(max-width:1080px){
+.site-header {flex-wrap:wrap;gap:0;padding:12px 0 0}
+.language-switch {order:1;margin-left:auto}
+.tab-nav {order:2;flex:0 0 100%;justify-content:space-between;gap:8px;padding:4px 0}
+.tab-btn {padding:9px 0}
+}
+@media(max-width:680px){
+.tab-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;overflow:visible}
+.tab-btn {font-size:clamp(11px,2.95vw,14px);white-space:normal;line-height:1.2;min-height:39px;padding:4px 0}
+.site-brand {font-size:18px}
+.site-header {padding-top:8px}
+.container {padding:0 18px}
+:is(.tab-panel,.folio [id],.card[id]) {scroll-margin-top:150px}
+.folio .lead-grid h1 {font-size:clamp(26px,7.8vw,40px)}
+.folio .line h3 {font-size:21px}
+.folio .stats {grid-template-columns:1fr}
+.folio .stats div {display:flex;align-items:center;gap:16px;justify-content:space-between;text-align:right}
+.folio .stats strong {text-align:left;flex-shrink:0;font-size:22px}
+.folio .warm {padding:24px 17px}
+.folio .musicHero {padding:22px;background-image:linear-gradient(90deg,#160f09dd,#20140f77),url(images/previews/concert-hall-inaugural-ensemble-1200.webp)}
+.folio .musicHero h1 {font-size:clamp(34px,10vw,48px)}
+.folio .line {grid-template-columns:64px minmax(0,1fr)}
+.folio .line>a:first-child {grid-column:1}
+.folio #about .row {display:block}
+.folio #about img {margin-bottom:16px}
+.card:has(>.card-logo) {flex-direction:column}
+.card:has(>.card-logo) .card-logo {order:-1!important}
+.card .card-body {width:100%}
+.card-header-row h3 {font-size:19px}
+.section-title {font-size:28px}
+}
+
+.folio .profile#profile-photo {width:120px;height:auto}
+.folio .actions a {min-height:32px;display:inline-flex;align-items:center}
+.folio .musicHero p {line-height:1.6}
+.folio .line a {font-size:15px}
+.folio .project-details .conference-gallery img {height:100%;object-fit:cover}
