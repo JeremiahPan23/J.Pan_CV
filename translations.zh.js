@@ -5,6 +5,7 @@ window.PORTFOLIO_ZH = {
     copy: {
         "View project on GitHub ↗": "查看 GitHub 项目仓库 ↗",
         "Final Report (PDF) ↗": "最终报告（PDF）↗",
+        "Zenodo (DOI) ↗": "Zenodo 归档（DOI）↗",
         "Defense Slides (PDF) ↗": "答辩幻灯片（PDF）↗",
         "Compared Free and Nelson variants of multi-temperature Stochastic Path Sampling (SPS) and evaluated scaling from 4×4 to 16×16 lattices.": "比较了多温度随机路径采样（SPS）的 Free 与 Nelson 方法，并评估了从 4×4 到 16×16 格点的扩展表现。",
         "CrysSpec: Bidirectional Crystal–Language Translation with Verifier-Guided Revision": "CrysSpec：结合验证器引导修订的晶体与自然语言双向转换",

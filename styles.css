@@ -182,3 +182,9 @@ html[lang='zh-Hans'] .hero-name { letter-spacing:1px; }
 .tab-panel { padding-top:36px; scroll-margin-top:115px; } .footer { margin-top:40px; padding-bottom:22px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
+
+#xy-project .project-status + .badge-row { align-items:center; gap:12px 18px; }
+#xy-project .badge-row .text-link { white-space:nowrap; }
+#xy-project .badge-row .text-link:first-child { background:var(--color-accent); color:#fff; padding:8px 13px; border:0; border-radius:6px; font-weight:600; }
+#xy-project .badge-row .text-link:first-child:hover { background:#28514c; }
+#xy-project .badge-row .text-link:last-child { color:var(--color-muted); }
